@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<title>フリーランス 生存率 完全診断 | FREELANCE SURVIVAL RATE ANALYZER</title>
+<meta name="description" content="3年後、あなたはまだフリーランスでいられますか？廃業5大リスクを5軸で診断し、3年後の生存率を%で算出する完全診断ツール。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg: #0a0a0f;
+  --card: #0d1421;
+  --border: #1e2d40;
+  --border-strong: #2d4055;
+  --text: #f0f4f8;
+  --muted: #94a5b8;
+  --dim: #4a5568;
+  --orange: #f97316;
+  --red: #ef4444;
+  --amber: #f59e0b;
+  --gold: #d4a853;
+  --green: #22c55e;
+  --green-dark: #16a34a;
+  --glow-orange: rgba(249,115,22,0.5);
+  --glow-red: rgba(239,68,68,0.5);
+  --glow-green: rgba(34,197,94,0.5);
+  --glow-amber: rgba(245,158,11,0.4);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  position: relative;
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  padding: 40px 24px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(249,115,22,0.10) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero > * { position: relative; z-index: 1; }
+
+.label-en {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--orange);
+  margin-bottom: 18px;
+  text-shadow: 0 0 12px var(--glow-orange);
+}
+
+.price-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold), #b8924a);
+  color: #0a0a0f;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  letter-spacing: 0.1em;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 12px var(--glow-amber);
+}
+
+.hero-visual {
+  width: 280px;
+  height: 180px;
+  margin: 0 auto 20px;
+}
+
+.hero-visual svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 20px rgba(249,115,22,0.25));
+}
+
+.hero h1 {
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, var(--orange) 0%, var(--red) 50%, var(--amber) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px var(--glow-orange);
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.hero .sub {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.hero .sub2 {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.impact-box {
+  background: rgba(249,115,22,0.06);
+  border: 1px solid rgba(249,115,22,0.2);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 8px;
+  text-align: left;
+}
+
+.impact-row {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  padding: 6px 0;
+}
+
+.impact-row strong {
+  color: var(--orange);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.impact-row + .impact-row {
+  border-top: 1px solid rgba(249,115,22,0.1);
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
+.impact-source {
+  font-size: 9px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.progress-wrap {
+  padding: 0 24px;
+  margin: 24px 0 16px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.progress-label {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--orange);
+}
+
+.progress-step {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+}
+
+.prog-seg {
+  flex: 1;
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.prog-seg.active {
+  background: linear-gradient(90deg, var(--orange), var(--red));
+  box-shadow: 0 0 12px rgba(249,115,22,0.5);
+}
+
+.prog-seg.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ============================================
+   STEP / FORM
+   ============================================ */
+.step {
+  padding: 0 24px;
+}
+
+.step-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.step-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.field { margin-bottom: 24px; }
+
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.field-label .val {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  color: var(--orange);
+  font-size: 14px;
+  text-shadow: 0 0 8px var(--glow-orange);
+}
+
+.q-num {
+  display: inline-block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--orange);
+  margin-right: 6px;
+}
+
+.opt-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.opt-list.cols2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.opt-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Noto Sans JP', sans-serif;
+  text-align: center;
+  width: 100%;
+  line-height: 1.4;
+}
+
+.opt-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.opt-btn.active {
+  background: rgba(249,115,22,0.12);
+  border-color: var(--orange);
+  color: var(--text);
+  box-shadow: 0 0 16px rgba(249,115,22,0.2);
+  font-weight: 700;
+}
+
+.opt-btn:active { transform: scale(0.98); }
+
+.slider-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  outline: none;
+  margin: 8px 0 4px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  background: var(--orange);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--glow-orange);
+  border: 2px solid var(--bg);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--orange);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--glow-orange);
+  border: 2px solid var(--bg);
+}
+
+.slider-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--dim);
+  margin-top: 4px;
+}
+
+/* ============================================
+   AXIS GROUP
+   ============================================ */
+.axis-group {
+  margin-bottom: 28px;
+  padding: 14px;
+  background: rgba(13,20,33,0.5);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.axis-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.axis-icon {
+  font-size: 22px;
+}
+
+.axis-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+}
+
+.axis-label-en {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  color: var(--orange);
+  letter-spacing: 0.2em;
+}
+
+.axis-question {
+  margin-bottom: 18px;
+}
+
+.axis-question:last-child { margin-bottom: 0; }
+
+.q-text {
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.btn {
+  padding: 16px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  font-family: 'Noto Sans JP', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.btn-back {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.btn-back:hover { border-color: var(--border-strong); color: var(--text); }
+
+.btn-next, .btn-calc {
+  background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+  color: white;
+  box-shadow: 0 4px 16px rgba(249,115,22,0.4);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.btn-next:hover, .btn-calc:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(249,115,22,0.5);
+}
+
+.btn-full { grid-column: 1 / -1; }
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ============================================
+   RESULT
+   ============================================ */
+#result { padding: 0 16px; }
+
+.result-section {
+  margin-bottom: 28px;
+}
+
+.section-label {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--orange);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* Main score card - circular gauge */
+.score-card {
+  background: linear-gradient(180deg, rgba(249,115,22,0.08) 0%, rgba(13,20,33,0.95) 100%);
+  border: 1px solid rgba(249,115,22,0.3);
+  border-radius: 20px;
+  padding: 24px 20px;
+  text-align: center;
+  animation: shockFlash 1.6s ease-out;
+}
+
+@keyframes shockFlash {
+  0% { background-color: rgba(249,115,22,0); }
+  15% { background-color: rgba(249,115,22,0.15); }
+  100% { background-color: rgba(249,115,22,0); }
+}
+
+.score-title {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+  letter-spacing: 0.1em;
+}
+
+.gauge-wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 12px;
+}
+
+.gauge-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(0deg);
+}
+
+.gauge-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 12;
+}
+
+.gauge-fg {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 100px 100px;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.34,1.56,0.64,1), stroke 0.3s;
+}
+
+.gauge-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.gauge-percent {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 50px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.gauge-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0.1em;
+}
+
+.score-desc {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 12px 0 8px;
+}
+
+.score-timeline {
+  font-size: 12px;
+  color: var(--red);
+  font-weight: 700;
+  margin-top: 8px;
+  padding: 8px;
+  background: rgba(239,68,68,0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(239,68,68,0.2);
+}
+
+.score-timeline.safe {
+  color: var(--green);
+  background: rgba(34,197,94,0.08);
+  border-color: rgba(34,197,94,0.2);
+}
+
+/* Radar chart */
+.radar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+}
+
+.radar-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.radar-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.radar-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 10px;
+}
+
+.radar-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.legend-dot.user { background: var(--orange); }
+.legend-dot.survivor { background: transparent; border: 1.5px dashed var(--green); }
+
+/* Score bars */
+.bars-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.bars-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.bar-item {
+  margin-bottom: 14px;
+}
+
+.bar-item:last-child { margin-bottom: 0; }
+
+.bar-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.bar-name { color: var(--text); font-weight: 500; }
+
+.bar-name .badge {
+  display: inline-block;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 6px;
+  font-weight: 700;
+}
+
+.badge.bad { background: rgba(239,68,68,0.2); color: var(--red); border: 1px solid var(--red); }
+.badge.warn { background: rgba(245,158,11,0.2); color: var(--amber); border: 1px solid var(--amber); }
+.badge.good { background: rgba(34,197,94,0.2); color: var(--green); border: 1px solid var(--green); }
+
+.bar-amount {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.bar-track {
+  height: 10px;
+  background: var(--bg);
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: barGrow 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+.bar-fill.green { background: linear-gradient(90deg, var(--green), var(--green-dark)); box-shadow: 0 0 10px var(--glow-green); }
+.bar-fill.amber { background: linear-gradient(90deg, var(--amber), #d97706); box-shadow: 0 0 10px var(--glow-amber); }
+.bar-fill.orange { background: linear-gradient(90deg, var(--orange), #ea580c); box-shadow: 0 0 10px var(--glow-orange); }
+.bar-fill.red { background: linear-gradient(90deg, var(--red), #dc2626); box-shadow: 0 0 10px var(--glow-red); }
+
+@keyframes barGrow { to { transform: scaleX(1); } }
+
+.bar-diff {
+  font-size: 10px;
+  margin-top: 4px;
+  font-family: 'Orbitron', sans-serif;
+}
+.bar-diff.minus { color: var(--red); }
+.bar-diff.plus { color: var(--green); }
+
+/* Timeline */
+.timeline-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 16px;
+}
+
+.timeline-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.timeline-sub {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.timeline-svg-wrap { padding-left: 8px; }
+
+.timeline-svg {
+  width: 100%;
+  height: auto;
+  max-width: 340px;
+}
+
+.timeline-line {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: drawLine 1.6s ease forwards 0.3s;
+}
+
+@keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+.milestone { opacity: 0; animation: fadeIn 0.5s forwards; }
+.ms-3 { animation-delay: 0.5s; }
+.ms-6 { animation-delay: 0.9s; }
+.ms-crisis { animation-delay: 1.3s; }
+.ms-end { animation-delay: 1.7s; }
+
+@keyframes fadeIn { to { opacity: 1; } }
+
+.timeline-footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 700;
+  margin-top: 16px;
+  padding: 10px;
+  background: rgba(34,197,94,0.06);
+  border-radius: 8px;
+  border: 1px solid rgba(34,197,94,0.2);
+}
+
+/* Action plan */
+.action-card {
+  background: linear-gradient(180deg, rgba(239,68,68,0.06) 0%, var(--card) 100%);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: 16px;
+  padding: 20px 16px;
+}
+
+.action-priority {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.action-axis-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.action-phase {
+  margin-bottom: 16px;
+}
+
+.action-phase:last-child { margin-bottom: 0; }
+
+.phase-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.todo-item {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.6;
+  padding: 6px 0;
+}
+
+.todo-check {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--orange);
+  border-radius: 3px;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.todo-check.checked {
+  background: var(--orange);
+  color: white;
+}
+
+.todo-check.checked::after {
+  content: '✓';
+  color: white;
+  font-weight: 900;
+}
+
+.action-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+/* Type diagnosis */
+.type-card {
+  background: linear-gradient(135deg, var(--card) 0%, rgba(249,115,22,0.05) 100%);
+  border: 1px solid rgba(249,115,22,0.25);
+  border-radius: 16px;
+  padding: 22px 18px;
+}
+
+.type-emoji {
+  font-size: 40px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.type-label {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--orange);
+  margin-bottom: 4px;
+}
+
+.type-name {
+  font-size: 18px;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.type-message {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  padding: 12px;
+  background: rgba(13,20,33,0.6);
+  border-radius: 10px;
+  border-left: 3px solid var(--orange);
+}
+
+/* Comparison */
+.compare-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.compare-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.compare-people-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.people-item {
+  flex: 1;
+  padding: 12px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.people-period {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.people-num {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  color: var(--orange);
+  text-shadow: 0 0 8px var(--glow-orange);
+}
+
+.people-label {
+  font-size: 9px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+.compare-source {
+  font-size: 9px;
+  color: var(--dim);
+  margin-top: 8px;
+}
+
+/* Share & print */
+.action-buttons {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.action-btn {
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.action-btn.x { background: #000; color: white; border: 1px solid var(--border); }
+.action-btn.x:hover { background: #1a1a1a; }
+
+.action-btn.copy {
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.action-btn.copy:hover { border-color: var(--orange); color: var(--orange); }
+
+.action-btn.print {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--gold), #b8924a);
+  color: var(--bg);
+  font-weight: 900;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--card);
+  border: 1px solid var(--orange);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 12px;
+  color: var(--orange);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(249,115,22,0.3);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Footer */
+.footer {
+  margin-top: 40px;
+  padding: 24px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.disclaimer {
+  font-size: 10px;
+  color: var(--dim);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.disclaimer strong { color: var(--muted); }
+
+.credit {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.credit a {
+  color: var(--orange);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* SVG animations */
+@keyframes sway {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+
+.figure {
+  animation: sway 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes vortexSpin {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -200; }
+}
+
+.vortex-ring {
+  stroke-dasharray: 200;
+  animation: vortexSpin 4s linear infinite;
+}
+
+[hidden] { display: none !important; }
+
+/* Print styles */
+@media print {
+  body { background: white; color: black; }
+  .app { max-width: none; }
+  .btn, .action-buttons, .footer, .progress-wrap, .hero-visual { display: none; }
+  .score-card { background: white; border: 1px solid #ccc; }
+  .gauge-percent { color: black !important; text-shadow: none !important; }
+  .gauge-fg { stroke: #f97316 !important; }
+  .section-label { color: black; }
+  .axis-group, .axis-question, .step { display: none; }
+  #result { display: block !important; padding: 0; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============================================
+       HERO
+       ============================================ -->
+  <header class="hero">
+    <div class="label-en">FREELANCE SURVIVAL RATE ANALYZER</div>
+    <div class="price-badge">PREMIUM ¥980</div>
+
+    <div class="hero-visual">
+      <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="vortexGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#f97316" stop-opacity="0.2"/>
+          </linearGradient>
+          <linearGradient id="cliffGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e2d40" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#0d1421" stop-opacity="1"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 崖の形 -->
+        <path d="M0,180 L0,110 Q35,95 70,110 L80,108 L80,180 Z"
+          fill="url(#cliffGrad)" stroke="#f97316" stroke-width="1.5"/>
+
+        <!-- 崖の端（細い） -->
+        <rect x="60" y="105" width="40" height="6" rx="2"
+          fill="#1e2d40" stroke="#f97316" stroke-width="1"/>
+
+        <!-- 人物シルエット -->
+        <g class="figure">
+          <!-- 頭 -->
+          <circle cx="80" cy="92" r="6" fill="#f97316" opacity="0.9"/>
+          <!-- 体 -->
+          <rect x="75.5" y="98" width="9" height="14" rx="3"
+            fill="#f97316" opacity="0.9"/>
+          <!-- 腕 -->
+          <line x1="71" y1="103" x2="89" y2="103"
+            stroke="#f97316" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+          <!-- 足 -->
+          <line x1="77" y1="112" x2="74" y2="123"
+            stroke="#f97316" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+          <line x1="83" y1="112" x2="86" y2="123"
+            stroke="#f97316" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+        </g>
+
+        <!-- 右側：廃業の渦 -->
+        <ellipse cx="200" cy="130" rx="60" ry="25"
+          fill="none" stroke="url(#vortexGrad)" stroke-width="2"
+          class="vortex-ring"/>
+        <ellipse cx="200" cy="130" rx="40" ry="15"
+          fill="none" stroke="url(#vortexGrad)" stroke-width="1.5"
+          class="vortex-ring" style="animation-delay:-0.6s"/>
+        <ellipse cx="200" cy="130" rx="20" ry="8"
+          fill="none" stroke="url(#vortexGrad)" stroke-width="1"
+          class="vortex-ring" style="animation-delay:-1.2s"/>
+
+        <!-- 「廃業」テキスト -->
+        <text x="200" y="135" text-anchor="middle"
+          font-size="13" fill="#ef4444" opacity="0.85"
+          font-family="Noto Sans JP, sans-serif" font-weight="700">廃業</text>
+
+        <!-- 中央：「？」 -->
+        <text x="140" y="60" text-anchor="middle"
+          font-size="28" fill="#f97316" opacity="0.5"
+          font-family="Orbitron, sans-serif" font-weight="700">?</text>
+      </svg>
+    </div>
+
+    <h1>フリーランス<br><span>生存率 完全診断</span></h1>
+
+    <p class="sub">3年後、あなたはまだ<br>フリーランスでいられますか？</p>
+    <p class="sub2">廃業5大リスクを5軸で診断。<br>生存率%・タイムライン・30日アクションプランを出します。</p>
+
+    <div class="impact-box">
+      <div class="impact-row">
+        🏢 1年後に残る人数：<strong>10人中7人</strong>
+        <div class="impact-source">中小企業白書 個人事業所生存率 2006年</div>
+      </div>
+      <div class="impact-row">
+        ⏳ 3年後に残る人数：<strong>10人中3〜4人</strong>
+        <div class="impact-source">中小企業白書 同上</div>
+      </div>
+      <div class="impact-row">
+        🎯 10年後に残る人数：<strong>10人中1人</strong>
+        <div class="impact-source">中小企業白書 同上</div>
+      </div>
+      <div class="impact-row">
+        💰 フリーランスの<strong>25%</strong> が年収200万円未満
+        <div class="impact-source">フリーランス白書 2023年</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       PROGRESS BAR
+       ============================================ -->
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <div class="progress-label">DIAGNOSIS PROGRESS</div>
+      <div class="progress-step"><span id="stepNow">1</span> / 3</div>
+    </div>
+    <div class="progress">
+      <div class="prog-seg active" id="prog1"></div>
+      <div class="prog-seg" id="prog2"></div>
+      <div class="prog-seg" id="prog3"></div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       STEP 1 - 基本情報
+       ============================================ -->
+  <section id="step1" class="step">
+    <h2 class="step-title">STEP 1 / あなたの基本情報</h2>
+    <p class="step-desc">現在のフリーランス状況を教えてください</p>
+
+    <!-- Q1: 現在の状況 -->
+    <div class="field">
+      <div class="field-label"><span><span class="q-num">Q1</span>現在の状況</span></div>
+      <div class="opt-list" data-q="status">
+        <div class="opt-btn" data-val="before" data-base="100">これから独立予定</div>
+        <div class="opt-btn" data-val="month6" data-base="70">独立して6ヶ月未満</div>
+        <div class="opt-btn active" data-val="year12" data-base="55">1〜2年目</div>
+        <div class="opt-btn" data-val="year35" data-base="40">3〜5年目</div>
+        <div class="opt-btn" data-val="year6plus" data-base="25">6年以上</div>
+      </div>
+    </div>
+
+    <!-- Q2: 職種 -->
+    <div class="field">
+      <div class="field-label"><span><span class="q-num">Q2</span>職種</span></div>
+      <div class="opt-list cols2" data-q="job">
+        <div class="opt-btn active" data-val="engineer">IT・エンジニア</div>
+        <div class="opt-btn" data-val="designer">デザイン・クリエイティブ</div>
+        <div class="opt-btn" data-val="writer">ライター・編集</div>
+        <div class="opt-btn" data-val="consul">コンサル・マーケ</div>
+        <div class="opt-btn" data-val="video">動画・SNS運用</div>
+        <div class="opt-btn" data-val="other">その他</div>
+      </div>
+    </div>
+
+    <!-- Q3: 月収 -->
+    <div class="field">
+      <div class="field-label">
+        <span><span class="q-num">Q3</span>月収（独立前は目標月収）</span>
+        <span class="val">¥<span id="incomeVal">30</span>万</span>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="income" min="0" max="100" step="5" value="30">
+        <div class="slider-row"><span>¥0</span><span>¥100万</span></div>
+      </div>
+    </div>
+
+    <!-- Q4: 貯金 -->
+    <div class="field">
+      <div class="field-label"><span><span class="q-num">Q4</span>現在の貯金（生活費の何ヶ月分？）</span></div>
+      <div class="opt-list cols2" data-q="savings">
+        <div class="opt-btn" data-val="under3" data-score="0">3ヶ月分未満</div>
+        <div class="opt-btn active" data-val="3to6" data-score="1">3〜6ヶ月分</div>
+        <div class="opt-btn" data-val="6to12" data-score="2">6ヶ月〜1年分</div>
+        <div class="opt-btn" data-val="over1y" data-score="3">1年以上</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-full btn-next" id="toStep2">5軸診断へ →</button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       STEP 2 - 5軸診断
+       ============================================ -->
+  <section id="step2" class="step" hidden>
+    <h2 class="step-title">STEP 2 / 廃業5大リスク診断</h2>
+    <p class="step-desc">5つの軸で全24問の診断を行います</p>
+
+    <!-- 軸A: 収入安定 -->
+    <div class="axis-group">
+      <div class="axis-header">
+        <div class="axis-icon">💰</div>
+        <div class="axis-title">軸A: 収入安定スコア</div>
+        <div class="axis-label-en">INCOME</div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">A1</span>取引先の数は？</div>
+        <div class="opt-list" data-q="A1">
+          <div class="opt-btn" data-val="0">1社のみ</div>
+          <div class="opt-btn" data-val="1">2〜3社</div>
+          <div class="opt-btn" data-val="2">4〜6社</div>
+          <div class="opt-btn" data-val="3">7社以上</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">A2</span>最大取引先への売上依存度は？</div>
+        <div class="opt-list" data-q="A2">
+          <div class="opt-btn" data-val="0">80%以上</div>
+          <div class="opt-btn" data-val="1">50〜79%</div>
+          <div class="opt-btn" data-val="2">30〜49%</div>
+          <div class="opt-btn" data-val="3">30%未満</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">A3</span>月収のばらつきは？</div>
+        <div class="opt-list" data-q="A3">
+          <div class="opt-btn" data-val="0">毎月大きく変わる</div>
+          <div class="opt-btn" data-val="1">月によって±30%</div>
+          <div class="opt-btn" data-val="2">比較的安定</div>
+          <div class="opt-btn" data-val="3">ほぼ一定</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">A4</span>単価は上がっていますか？</div>
+        <div class="opt-list" data-q="A4">
+          <div class="opt-btn" data-val="0">下がっている</div>
+          <div class="opt-btn" data-val="1">変わらない</div>
+          <div class="opt-btn" data-val="2">少し上がった</div>
+          <div class="opt-btn" data-val="3">順調に上がっている</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">A5</span>ストック収入（サブスク・顧問等）は？</div>
+        <div class="opt-list" data-q="A5">
+          <div class="opt-btn" data-val="0">ない</div>
+          <div class="opt-btn" data-val="1">検討中</div>
+          <div class="opt-btn" data-val="2">少しある</div>
+          <div class="opt-btn" data-val="3">売上の30%以上</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 軸B: 営業力 -->
+    <div class="axis-group">
+      <div class="axis-header">
+        <div class="axis-icon">📢</div>
+        <div class="axis-title">軸B: 営業力スコア</div>
+        <div class="axis-label-en">SALES</div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">B1</span>新規案件の獲得方法は？</div>
+        <div class="opt-list" data-q="B1">
+          <div class="opt-btn" data-val="0">紹介のみ</div>
+          <div class="opt-btn" data-val="1">エージェントのみ</div>
+          <div class="opt-btn" data-val="2">複数チャネルあり</div>
+          <div class="opt-btn" data-val="3">SNS等で自力獲得</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">B2</span>問い合わせは月に何件来ますか？</div>
+        <div class="opt-list" data-q="B2">
+          <div class="opt-btn" data-val="0">ほぼゼロ</div>
+          <div class="opt-btn" data-val="1">月1〜2件</div>
+          <div class="opt-btn" data-val="2">月3〜5件</div>
+          <div class="opt-btn" data-val="3">月6件以上</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">B3</span>SNS・ポートフォリオの発信は？</div>
+        <div class="opt-list" data-q="B3">
+          <div class="opt-btn" data-val="0">ほぼしていない</div>
+          <div class="opt-btn" data-val="1">たまにする</div>
+          <div class="opt-btn" data-val="2">定期的にしている</div>
+          <div class="opt-btn" data-val="3">フォロワー多い</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">B4</span>リピート率（既存顧客からの継続）は？</div>
+        <div class="opt-list" data-q="B4">
+          <div class="opt-btn" data-val="0">ほぼなし</div>
+          <div class="opt-btn" data-val="1">30%程度</div>
+          <div class="opt-btn" data-val="2">50〜70%</div>
+          <div class="opt-btn" data-val="3">80%以上</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 軸C: 財務安全 -->
+    <div class="axis-group">
+      <div class="axis-header">
+        <div class="axis-icon">🏦</div>
+        <div class="axis-title">軸C: 財務安全スコア</div>
+        <div class="axis-label-en">FINANCE</div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">C1</span>毎月の固定費を把握していますか？</div>
+        <div class="opt-list" data-q="C1">
+          <div class="opt-btn" data-val="0">ほぼ把握していない</div>
+          <div class="opt-btn" data-val="1">なんとなく分かる</div>
+          <div class="opt-btn" data-val="2">大体把握</div>
+          <div class="opt-btn" data-val="3">細かく管理</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">C2</span>確定申告・税金の準備は？</div>
+        <div class="opt-list" data-q="C2">
+          <div class="opt-btn" data-val="0">やったことない・不安</div>
+          <div class="opt-btn" data-val="1">言われるがままやっている</div>
+          <div class="opt-btn" data-val="2">自分でできる</div>
+          <div class="opt-btn" data-val="3">完全に把握</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">C3</span>売上の何%を税金・社保用に積立てていますか？</div>
+        <div class="opt-list" data-q="C3">
+          <div class="opt-btn" data-val="0">ほぼゼロ</div>
+          <div class="opt-btn" data-val="1">10%未満</div>
+          <div class="opt-btn" data-val="2">10〜20%</div>
+          <div class="opt-btn" data-val="3">20〜30%積立済み</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">C4</span>「入金サイト」を把握していますか？</div>
+        <div class="opt-list" data-q="C4">
+          <div class="opt-btn" data-val="0">分からない</div>
+          <div class="opt-btn" data-val="1">なんとなく</div>
+          <div class="opt-btn" data-val="2">把握している</div>
+          <div class="opt-btn" data-val="3">キャッシュフロー管理済み</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">C5</span>収入が2ヶ月ゼロになっても生活できますか？</div>
+        <div class="opt-list" data-q="C5">
+          <div class="opt-btn" data-val="0">できない</div>
+          <div class="opt-btn" data-val="1">1ヶ月なら</div>
+          <div class="opt-btn" data-val="2">2〜3ヶ月なら</div>
+          <div class="opt-btn" data-val="3">半年以上大丈夫</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 軸D: 健康・自己管理 -->
+    <div class="axis-group">
+      <div class="axis-header">
+        <div class="axis-icon">🏃</div>
+        <div class="axis-title">軸D: 健康・自己管理スコア</div>
+        <div class="axis-label-en">HEALTH</div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">D1</span>生活リズムは整っていますか？</div>
+        <div class="opt-list" data-q="D1">
+          <div class="opt-btn" data-val="0">かなり不規則</div>
+          <div class="opt-btn" data-val="1">やや不規則</div>
+          <div class="opt-btn" data-val="2">まあ整っている</div>
+          <div class="opt-btn" data-val="3">ほぼ規則的</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">D2</span>年に体調を崩して仕事に影響した回数は？</div>
+        <div class="opt-list" data-q="D2">
+          <div class="opt-btn" data-val="0">月1回以上</div>
+          <div class="opt-btn" data-val="1">年に4〜6回</div>
+          <div class="opt-btn" data-val="2">年に1〜3回</div>
+          <div class="opt-btn" data-val="3">ほぼなし</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">D3</span>仕事とプライベートの区切りは？</div>
+        <div class="opt-list" data-q="D3">
+          <div class="opt-btn" data-val="0">ほぼ境界なし</div>
+          <div class="opt-btn" data-val="1">曖昧</div>
+          <div class="opt-btn" data-val="2">なんとなく分けている</div>
+          <div class="opt-btn" data-val="3">明確に区切れている</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">D4</span>メンタルの調子は？</div>
+        <div class="opt-list" data-q="D4">
+          <div class="opt-btn" data-val="0">常に不安・しんどい</div>
+          <div class="opt-btn" data-val="1">波がある</div>
+          <div class="opt-btn" data-val="2">まあ安定</div>
+          <div class="opt-btn" data-val="3">安定している</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">D5</span>運動・睡眠などの自己管理は？</div>
+        <div class="opt-list" data-q="D5">
+          <div class="opt-btn" data-val="0">ほぼできていない</div>
+          <div class="opt-btn" data-val="1">たまにできる</div>
+          <div class="opt-btn" data-val="2">意識できている</div>
+          <div class="opt-btn" data-val="3">ルーティン化</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 軸E: スキル防衛 -->
+    <div class="axis-group">
+      <div class="axis-header">
+        <div class="axis-icon">🛡️</div>
+        <div class="axis-title">軸E: スキル防衛スコア</div>
+        <div class="axis-label-en">SKILL</div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">E1</span>自分の専門スキルの希少性は？</div>
+        <div class="opt-list" data-q="E1">
+          <div class="opt-btn" data-val="0">誰でもできる</div>
+          <div class="opt-btn" data-val="1">少し差別化できる</div>
+          <div class="opt-btn" data-val="2">割と希少</div>
+          <div class="opt-btn" data-val="3">高い専門性</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">E2</span>AI・テクノロジーによる代替リスクは？</div>
+        <div class="opt-list" data-q="E2">
+          <div class="opt-btn" data-val="0">かなり高い</div>
+          <div class="opt-btn" data-val="1">やや高い</div>
+          <div class="opt-btn" data-val="2">低い</div>
+          <div class="opt-btn" data-val="3">むしろ活用できている</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">E3</span>最後にスキルアップに時間を使ったのは？</div>
+        <div class="opt-list" data-q="E3">
+          <div class="opt-btn" data-val="0">半年以上前</div>
+          <div class="opt-btn" data-val="1">3〜6ヶ月前</div>
+          <div class="opt-btn" data-val="2">1〜3ヶ月前</div>
+          <div class="opt-btn" data-val="3">毎月継続中</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">E4</span>「あなたにしかできない強み」を言語化できますか？</div>
+        <div class="opt-list" data-q="E4">
+          <div class="opt-btn" data-val="0">できない</div>
+          <div class="opt-btn" data-val="1">なんとなく分かる</div>
+          <div class="opt-btn" data-val="2">言える</div>
+          <div class="opt-btn" data-val="3">明確に説明できる</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">E5</span>スキルを活かせる市場の将来性は？</div>
+        <div class="opt-list" data-q="E5">
+          <div class="opt-btn" data-val="0">縮小している</div>
+          <div class="opt-btn" data-val="1">横ばい</div>
+          <div class="opt-btn" data-val="2">成長中</div>
+          <div class="opt-btn" data-val="3">急成長</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-back" id="backToStep1">← 戻る</button>
+      <button class="btn btn-next" id="toStep3">最終ステップ →</button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       STEP 3 - 追加情報
+       ============================================ -->
+  <section id="step3" class="step" hidden>
+    <h2 class="step-title">STEP 3 / 最後の確認</h2>
+    <p class="step-desc">最大の不安と目標を教えてください</p>
+
+    <!-- Q: 目標月収 -->
+    <div class="field">
+      <div class="field-label">
+        <span><span class="q-num">F1</span>3年後の目標月収</span>
+        <span class="val">¥<span id="targetVal">50</span>万</span>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="target" min="10" max="200" step="5" value="50">
+        <div class="slider-row"><span>¥10万</span><span>¥200万</span></div>
+      </div>
+    </div>
+
+    <!-- Q: 最大の不安 (複数選択可) -->
+    <div class="field">
+      <div class="field-label"><span><span class="q-num">F2</span>最大の不安（複数選択可）</span></div>
+      <div class="opt-list cols2" data-q="anxiety" data-multi="true">
+        <div class="opt-btn" data-val="income">収入が安定しない</div>
+        <div class="opt-btn" data-val="sales">営業・案件獲得が苦手</div>
+        <div class="opt-btn" data-val="tax">税金・確定申告が不安</div>
+        <div class="opt-btn" data-val="health">体調・メンタルが心配</div>
+        <div class="opt-btn" data-val="skill">スキルが陳腐化しそう</div>
+        <div class="opt-btn" data-val="continue">そもそも続けられるか</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-back" id="backToStep2">← 戻る</button>
+      <button class="btn btn-calc" id="calcBtn">診断する</button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       RESULT
+       ============================================ -->
+  <div id="result" hidden>
+
+    <!-- Section 1: Main score -->
+    <div class="result-section">
+      <div class="section-label">YOUR SURVIVAL RATE</div>
+      <div class="score-card">
+        <div class="score-title">あなたの3年後の生存率</div>
+
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 200 200">
+            <circle class="gauge-bg" cx="100" cy="100" r="80"/>
+            <circle class="gauge-fg" id="gaugeFg" cx="100" cy="100" r="80"
+              stroke="#f97316" stroke-dasharray="502.65" stroke-dashoffset="502.65"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-percent" id="gaugePercent">0%</div>
+            <div class="gauge-label">SURVIVAL</div>
+          </div>
+        </div>
+
+        <div class="score-desc" id="scoreDesc">診断中...</div>
+        <div class="score-timeline" id="scoreTimeline">タイムライン算出中</div>
+      </div>
+    </div>
+
+    <!-- Section 2: Radar chart -->
+    <div class="result-section">
+      <div class="section-label">5-AXIS DIAGNOSIS</div>
+      <div class="radar-card">
+        <div class="radar-title">5軸スコア レーダー</div>
+        <svg class="radar-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- グリッド5段階 -->
+          <g id="radarGrid"></g>
+          <!-- 軸線 -->
+          <g id="radarAxes"></g>
+          <!-- 生存者平均 -->
+          <polygon id="radarSurvivor" fill="none" stroke="#22c55e" stroke-width="1.5"
+            stroke-dasharray="4,3" opacity="0.6"/>
+          <!-- ユーザー -->
+          <polygon id="radarUser" fill="rgba(249,115,22,0.25)" stroke="#f97316" stroke-width="2"/>
+          <!-- ラベル -->
+          <g id="radarLabels"></g>
+        </svg>
+        <div class="radar-legend">
+          <div class="radar-legend-item">
+            <div class="legend-dot user"></div>
+            <span>あなた</span>
+          </div>
+          <div class="radar-legend-item">
+            <div class="legend-dot survivor"></div>
+            <span>10年生存者平均</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Score bars -->
+    <div class="result-section">
+      <div class="section-label">DETAIL SCORES</div>
+      <div class="bars-card">
+        <div class="bars-title">5軸の詳細スコア</div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">💰 収入安定 <span class="badge" id="badgeA">―</span></span>
+            <span class="bar-amount"><span id="scoreA">0</span>点</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barA" style="width:0%; animation-delay:0.1s"></div></div>
+          <div class="bar-diff" id="diffA">生存者との差：―</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">📢 営業力 <span class="badge" id="badgeB">―</span></span>
+            <span class="bar-amount"><span id="scoreB">0</span>点</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barB" style="width:0%; animation-delay:0.25s"></div></div>
+          <div class="bar-diff" id="diffB">生存者との差：―</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">🏦 財務安全 <span class="badge" id="badgeC">―</span></span>
+            <span class="bar-amount"><span id="scoreC">0</span>点</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barC" style="width:0%; animation-delay:0.4s"></div></div>
+          <div class="bar-diff" id="diffC">生存者との差：―</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">🏃 健康・自己管理 <span class="badge" id="badgeD">―</span></span>
+            <span class="bar-amount"><span id="scoreD">0</span>点</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barD" style="width:0%; animation-delay:0.55s"></div></div>
+          <div class="bar-diff" id="diffD">生存者との差：―</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">🛡️ スキル防衛 <span class="badge" id="badgeE">―</span></span>
+            <span class="bar-amount"><span id="scoreE">0</span>点</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barE" style="width:0%; animation-delay:0.7s"></div></div>
+          <div class="bar-diff" id="diffE">生存者との差：―</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Timeline -->
+    <div class="result-section">
+      <div class="section-label">CRISIS TIMELINE</div>
+      <div class="timeline-card">
+        <div class="timeline-title">廃業タイムライン予測</div>
+        <div class="timeline-sub">このまま続けると、何ヶ月後に何が起きるか</div>
+        <div class="timeline-svg-wrap">
+          <svg class="timeline-svg" viewBox="0 0 340 380" xmlns="http://www.w3.org/2000/svg">
+            <!-- 縦線 -->
+            <line x1="24" y1="20" x2="24" y2="360"
+              stroke="#f97316" stroke-width="2" class="timeline-line"/>
+
+            <!-- 現在 -->
+            <circle cx="24" cy="30" r="6" fill="#0d1421" stroke="#94a5b8" stroke-width="2" class="milestone"/>
+            <text x="46" y="34" fill="#94a5b8" font-size="11" font-family="Noto Sans JP,sans-serif" class="milestone">現在</text>
+
+            <!-- 3ヶ月後 -->
+            <circle cx="24" cy="110" r="7" fill="#0d1421" stroke="#f59e0b" stroke-width="2" class="milestone ms-3"/>
+            <text x="46" y="106" fill="#94a5b8" font-size="10" font-family="Noto Sans JP,sans-serif" class="milestone ms-3">3ヶ月後</text>
+            <text x="46" y="122" fill="#f59e0b" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" class="milestone ms-3" id="ms3Text">資金圧迫の兆候</text>
+
+            <!-- 6ヶ月後 -->
+            <circle cx="24" cy="190" r="7" fill="#0d1421" stroke="#f97316" stroke-width="2" class="milestone ms-6"/>
+            <text x="46" y="186" fill="#94a5b8" font-size="10" font-family="Noto Sans JP,sans-serif" class="milestone ms-6">6ヶ月後</text>
+            <text x="46" y="202" fill="#f97316" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" class="milestone ms-6" id="ms6Text">新規案件の枯渇可能性</text>
+
+            <!-- 危機ポイント -->
+            <circle cx="24" cy="280" r="10" fill="#0d1421" stroke="#ef4444" stroke-width="2.5" class="milestone ms-crisis"/>
+            <text x="46" y="276" fill="#94a5b8" font-size="10" font-family="Noto Sans JP,sans-serif" class="milestone ms-crisis" id="msCrisisLabel">8ヶ月後</text>
+            <text x="46" y="294" fill="#ef4444" font-size="14" font-weight="900" font-family="Noto Sans JP,sans-serif" class="milestone ms-crisis">★廃業危機ポイント</text>
+
+            <!-- 12ヶ月後 -->
+            <circle cx="24" cy="350" r="6" fill="#0d1421" stroke="#94a5b8" stroke-width="1.5" class="milestone ms-end"/>
+            <text x="46" y="354" fill="#94a5b8" font-size="10" font-family="Noto Sans JP,sans-serif" class="milestone ms-end">行動次第で軌道修正可能</text>
+          </svg>
+        </div>
+        <div class="timeline-footer" id="timelineFooter">
+          🌱 今すぐ行動すれば、生存率は上げられます
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Action plan -->
+    <div class="result-section">
+      <div class="section-label">30-DAY ACTION PLAN</div>
+      <div class="action-card" id="actionCard">
+        <div class="action-priority">最優先改善</div>
+        <div class="action-axis-title" id="actionAxisTitle">アクション軸</div>
+        <div id="actionPhases"></div>
+      </div>
+    </div>
+
+    <!-- Section 6: Type diagnosis -->
+    <div class="result-section">
+      <div class="section-label">YOUR SURVIVAL TYPE</div>
+      <div class="type-card">
+        <div class="type-emoji" id="typeEmoji">🎯</div>
+        <div class="type-label">TYPE</div>
+        <div class="type-name" id="typeName">診断中</div>
+        <div class="type-message" id="typeMessage"></div>
+      </div>
+    </div>
+
+    <!-- Section 7: Comparison -->
+    <div class="result-section">
+      <div class="section-label">SURVIVAL STATISTICS</div>
+      <div class="compare-card">
+        <div class="compare-title">10人がフリーランスを始めたとして</div>
+        <div class="compare-people-row">
+          <div class="people-item">
+            <div class="people-period">1年後</div>
+            <div class="people-num">7</div>
+            <div class="people-label">人 残る</div>
+          </div>
+          <div class="people-item">
+            <div class="people-period">3年後</div>
+            <div class="people-num">3</div>
+            <div class="people-label">〜4人</div>
+          </div>
+          <div class="people-item">
+            <div class="people-period">10年後</div>
+            <div class="people-num">1</div>
+            <div class="people-label">人だけ</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;padding:10px;background:rgba(249,115,22,0.06);border-radius:8px;border:1px solid rgba(249,115,22,0.2);">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">あなたの現在の生存率</div>
+          <div style="font-family:Orbitron,sans-serif;font-weight:900;font-size:30px;color:var(--orange);" id="finalRate">0%</div>
+        </div>
+        <div class="compare-source">出典：中小企業白書 個人事業所開業経過年数別生存率（2006年）</div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="result-section">
+      <div class="action-buttons">
+        <div class="action-row">
+          <button class="action-btn x" id="shareX">𝕏 でシェア</button>
+          <button class="action-btn copy" id="shareCopy">結果をコピー</button>
+        </div>
+        <div class="action-row">
+          <button class="action-btn print" id="printBtn">📄 印刷・PDF保存（相談資料用）</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Restart -->
+    <div class="result-section">
+      <button class="btn btn-back" id="restartBtn" style="width:100%;">もう一度診断する</button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="disclaimer">
+      <strong>※ 免責事項</strong><br>
+      本診断は公的データ（中小企業白書等）を参考にした参考値シミュレーションです。<br>
+      実際の生存率・廃業リスクは個人・職種・市場状況により大きく異なります。<br>
+      診断結果は「傾向の把握」を目的としています。<br><br>
+      <strong>※ 専門家への相談</strong><br>
+      経営・税務・法律に関する判断は、専門家（税理士・中小企業診断士・弁護士等）にご相談ください。<br>
+      メンタルの不調が続く場合は、よりそいホットライン：0120-279-338（無料・24時間）。
+    </div>
+    <div class="credit">
+      制作：<a href="https://www.tiktok.com/@Takuma_Kun_" target="_blank">Takuma</a><br>
+      <span style="color:var(--dim);font-size:10px;">人生を数値化するメディア</span>
+    </div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">コピーしました</div>
+
+<script>
+'use strict';
+
+// ============================================
+// STATE
+// ============================================
+const state = {
+  status: 'year12',
+  baseRate: 55,
+  job: 'engineer',
+  income: 30,
+  savings: '3to6',
+  savingsScore: 1,
+  target: 50,
+  anxiety: new Set(),
+  answers: {} // {A1: 0-3, ..., E5: 0-3}
+};
+
+const SURVIVOR_AVG = { A: 75, B: 70, C: 68, D: 65, E: 72 };
+const WEIGHTS = { A: 1.5, B: 1.3, C: 1.2, D: 1.0, E: 1.0 };
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+// ============================================
+// STEP NAVIGATION
+// ============================================
+function showStep(n) {
+  $('#step1').hidden = n !== 1;
+  $('#step2').hidden = n !== 2;
+  $('#step3').hidden = n !== 3;
+  $('#result').hidden = n !== 4;
+  $('#stepNow').textContent = Math.min(n, 3);
+  $('#prog1').classList.toggle('active', n >= 1);
+  $('#prog2').classList.toggle('active', n >= 2);
+  $('#prog3').classList.toggle('active', n >= 3);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================
+// BIND ALL OPT-BTNs
+// ============================================
+document.querySelectorAll('.opt-list').forEach(list => {
+  const q = list.dataset.q;
+  const multi = list.dataset.multi === 'true';
+  list.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (multi) {
+        btn.classList.toggle('active');
+        // anxiety handling
+        if (q === 'anxiety') {
+          if (btn.classList.contains('active')) state.anxiety.add(btn.dataset.val);
+          else state.anxiety.delete(btn.dataset.val);
+        }
+      } else {
+        list.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        // store answer
+        if (q === 'status') {
+          state.status = btn.dataset.val;
+          state.baseRate = +btn.dataset.base;
+        } else if (q === 'job') {
+          state.job = btn.dataset.val;
+        } else if (q === 'savings') {
+          state.savings = btn.dataset.val;
+          state.savingsScore = +btn.dataset.score;
+        } else if (/^[A-E]\d$/.test(q)) {
+          state.answers[q] = +btn.dataset.val;
+        }
+      }
+    });
+  });
+});
+
+// initial defaults capture
+state.answers = {
+  A1: undefined, A2: undefined, A3: undefined, A4: undefined, A5: undefined,
+  B1: undefined, B2: undefined, B3: undefined, B4: undefined,
+  C1: undefined, C2: undefined, C3: undefined, C4: undefined, C5: undefined,
+  D1: undefined, D2: undefined, D3: undefined, D4: undefined, D5: undefined,
+  E1: undefined, E2: undefined, E3: undefined, E4: undefined, E5: undefined
+};
+
+// ============================================
+// SLIDERS
+// ============================================
+$('#income').addEventListener('input', e => {
+  state.income = +e.target.value;
+  $('#incomeVal').textContent = state.income;
+});
+$('#target').addEventListener('input', e => {
+  state.target = +e.target.value;
+  $('#targetVal').textContent = state.target;
+});
+
+// ============================================
+// NAVIGATION BUTTONS
+// ============================================
+$('#toStep2').addEventListener('click', () => showStep(2));
+$('#backToStep1').addEventListener('click', () => showStep(1));
+$('#toStep3').addEventListener('click', () => {
+  // 未回答チェック
+  const unanswered = Object.entries(state.answers).filter(([k, v]) => v === undefined).map(([k]) => k);
+  if (unanswered.length > 0) {
+    showToast(`未回答: ${unanswered.join(', ')}（全部答えてね）`);
+    return;
+  }
+  showStep(3);
+});
+$('#backToStep2').addEventListener('click', () => showStep(2));
+$('#calcBtn').addEventListener('click', () => {
+  calculate();
+  showStep(4);
+});
+$('#restartBtn').addEventListener('click', () => showStep(1));
+
+// ============================================
+// CALCULATIONS
+// ============================================
+function calcAxisScore(axis, count) {
+  let sum = 0;
+  for (let i = 1; i <= count; i++) {
+    const v = state.answers[axis + i];
+    if (typeof v === 'number') sum += v;
+  }
+  const max = count * 3;
+  return Math.round(sum / max * 100);
+}
+
+function calculateScores() {
+  return {
+    A: calcAxisScore('A', 5),
+    B: calcAxisScore('B', 4),
+    C: calcAxisScore('C', 5),
+    D: calcAxisScore('D', 5),
+    E: calcAxisScore('E', 5)
+  };
+}
+
+function calculateSurvivalRate(scores) {
+  const totalWeight = WEIGHTS.A + WEIGHTS.B + WEIGHTS.C + WEIGHTS.D + WEIGHTS.E;
+  const weightedAvg = (
+    scores.A * WEIGHTS.A +
+    scores.B * WEIGHTS.B +
+    scores.C * WEIGHTS.C +
+    scores.D * WEIGHTS.D +
+    scores.E * WEIGHTS.E
+  ) / totalWeight;
+  // 貯金スコアも反映 (0-3 → -6 ~ +6)
+  const savingsBonus = (state.savingsScore - 1.5) * 4;
+  let rate = state.baseRate + (weightedAvg - 50) * 0.8 + savingsBonus;
+  return Math.max(5, Math.min(95, Math.round(rate)));
+}
+
+function predictTimeline(scores) {
+  const ac = (scores.A + scores.C) / 2;
+  if (ac > 70) return { months: 24, label: '24ヶ月以上は安全圏', risk: 'safe' };
+  if (ac >= 50) return { months: 18, label: '12〜24ヶ月後に収入危機の可能性', risk: 'caution' };
+  if (ac >= 30) return { months: 8, label: '6〜12ヶ月後に危機ポイント', risk: 'danger' };
+  return { months: 4, label: '3〜6ヶ月以内に限界・要緊急対応', risk: 'critical' };
+}
+
+function diagnoseType(scores) {
+  if (scores.A >= 60 && scores.B >= 60 && scores.C < 40) {
+    return { emoji: '🔥', name: 'フルコミット型', message: '稼げているが、税金と貯金の管理が弱い。今すぐ財務整理を。売上の伸びより、入金後の管理が次の課題です。' };
+  }
+  if (scores.E >= 60 && scores.B < 40) {
+    return { emoji: '🛡️', name: '孤軍奮闘型', message: 'スキルはある。でも届いていない。まず発信から始めよう。X・noteで月1本でも積み重ねが、3年後の生存率を変えます。' };
+  }
+  if (state.answers.A1 === 0) {
+    return { emoji: '⛓️', name: '依存型', message: '収入はあるが1社依存。その会社が変わったら詰む構造。今すぐ「もう1社」を探す行動が、最大の安全保険です。' };
+  }
+  if (scores.D < 40) {
+    return { emoji: '💀', name: '体力勝負型', message: '今は乗り切れている。でも体が先に限界を迎えるパターン。睡眠・運動・休日の確保が、長期生存の必須条件です。' };
+  }
+  const allOver50 = scores.A >= 50 && scores.B >= 50 && scores.C >= 50 && scores.D >= 50 && scores.E >= 50;
+  if (allOver50) {
+    return { emoji: '⚖️', name: 'バランス型', message: '弱点が少ない。次のステップへ進む準備ができています。スキル・単価・市場拡大の「攻め」に時間を使えるフェーズです。' };
+  }
+  return { emoji: '⚠️', name: '改善余地あり型', message: '複数の軸に弱点あり。アクションプランを順に実行することで、3〜6ヶ月で生存率を10〜20pt上げられます。' };
+}
+
+// ============================================
+// ACTION PLAN
+// ============================================
+const ACTION_PLANS = {
+  A: {
+    name: '収入安定',
+    week1: [
+      '取引先リストを作り、最大依存度を計算する',
+      '単価交渉の文面を準備し、1社で試す'
+    ],
+    week23: [
+      'ストック収入の可能性を1つ探す（顧問・サブスク）',
+      '取引先の更新時期を一覧化する'
+    ],
+    month23: [
+      '取引先を最低2社増やすことを目標にする',
+      '依存度50%以下を半年計画で目指す'
+    ]
+  },
+  B: {
+    name: '営業力',
+    week1: [
+      'X（旧Twitter）かnoteを開設して1投稿する',
+      'ポートフォリオサイトを1ページ作る'
+    ],
+    week23: [
+      '既存顧客に「別の相談がないか」を聞く',
+      '過去の実績を3つ整理し、再利用できる形にする'
+    ],
+    month23: [
+      '月1本の事例記事を書くルーティンを作る',
+      'リファラル（紹介依頼）の仕組みを作る'
+    ]
+  },
+  C: {
+    name: '財務安全',
+    week1: [
+      '毎月の固定費を全部書き出す',
+      '売上の25%を税金口座に移す習慣を作る'
+    ],
+    week23: [
+      '確定申告の概算を計算する',
+      '国民健康保険料・年金の年額を確認する'
+    ],
+    month23: [
+      '6ヶ月分の生活費を積み立てる目標を設定',
+      '税理士への相談を検討する（年5〜10万円が相場）'
+    ]
+  },
+  D: {
+    name: '健康・自己管理',
+    week1: [
+      '就寝時間を固定する（30分前にスマホを置く）',
+      '週3回の運動を予定として入れる'
+    ],
+    week23: [
+      '作業終了時刻を1つ決めて守る',
+      '週1日は完全休日を作る'
+    ],
+    month23: [
+      'かかりつけ医を持つ（健康診断含む）',
+      '半年に1回はメンタルヘルスもチェック'
+    ]
+  },
+  E: {
+    name: 'スキル防衛',
+    week1: [
+      '「あなたにしかできない強み」を3行で書く',
+      '競合と自分の違いを5つ書き出す'
+    ],
+    week23: [
+      'AIツールを1つ触って自分の作業に組み込む',
+      '専門分野の最新動向を週1回チェックする'
+    ],
+    month23: [
+      '専門分野の最新情報を月1回インプットする習慣',
+      '関連スキルを1つ新規で学び始める'
+    ]
+  }
+};
+
+function generateActionPlan(scores) {
+  // 最も低い軸を特定
+  const axes = ['A', 'B', 'C', 'D', 'E'];
+  const sorted = axes.sort((a, b) => scores[a] - scores[b]);
+  const weakest = sorted[0];
+  return { axis: weakest, plan: ACTION_PLANS[weakest] };
+}
+
+// ============================================
+// RADAR CHART
+// ============================================
+function drawRadar(scores) {
+  const cx = 150, cy = 140, maxR = 100;
+  const labels = ['収入安定', '営業力', '財務安全', '健康', 'スキル'];
+  const keys = ['A', 'B', 'C', 'D', 'E'];
+
+  // 角度（-90度から開始、72度刻み）
+  const angles = keys.map((_, i) => (-90 + i * 72) * Math.PI / 180);
+
+  // グリッド
+  const gridG = $('#radarGrid');
+  gridG.innerHTML = '';
+  for (let r = 1; r <= 5; r++) {
+    const radius = maxR * r / 5;
+    const points = angles.map(a => {
+      const x = cx + radius * Math.cos(a);
+      const y = cy + radius * Math.sin(a);
+      return `${x},${y}`;
+    }).join(' ');
+    const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    poly.setAttribute('points', points);
+    poly.setAttribute('fill', 'none');
+    poly.setAttribute('stroke', '#1e2d40');
+    poly.setAttribute('stroke-width', '1');
+    poly.setAttribute('opacity', r === 5 ? '0.8' : '0.4');
+    gridG.appendChild(poly);
+  }
+
+  // 軸線
+  const axesG = $('#radarAxes');
+  axesG.innerHTML = '';
+  angles.forEach(a => {
+    const x = cx + maxR * Math.cos(a);
+    const y = cy + maxR * Math.sin(a);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', cx); line.setAttribute('y1', cy);
+    line.setAttribute('x2', x); line.setAttribute('y2', y);
+    line.setAttribute('stroke', '#1e2d40');
+    line.setAttribute('stroke-width', '1');
+    axesG.appendChild(line);
+  });
+
+  // 生存者平均
+  const surPoints = keys.map((k, i) => {
+    const r = maxR * SURVIVOR_AVG[k] / 100;
+    return `${cx + r * Math.cos(angles[i])},${cy + r * Math.sin(angles[i])}`;
+  }).join(' ');
+  $('#radarSurvivor').setAttribute('points', surPoints);
+
+  // ユーザー（アニメ）
+  const targetUser = keys.map((k, i) => ({
+    x: cx + (maxR * scores[k] / 100) * Math.cos(angles[i]),
+    y: cy + (maxR * scores[k] / 100) * Math.sin(angles[i])
+  }));
+  animatePolygon($('#radarUser'), targetUser, cx, cy);
+
+  // ラベル
+  const labelsG = $('#radarLabels');
+  labelsG.innerHTML = '';
+  labels.forEach((lbl, i) => {
+    const dist = maxR + 18;
+    const x = cx + dist * Math.cos(angles[i]);
+    const y = cy + dist * Math.sin(angles[i]);
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x);
+    t.setAttribute('y', y + 3);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('fill', '#f0f4f8');
+    t.setAttribute('font-size', '10');
+    t.setAttribute('font-family', 'Noto Sans JP, sans-serif');
+    t.setAttribute('font-weight', '700');
+    t.textContent = lbl;
+    labelsG.appendChild(t);
+
+    // スコア
+    const distScore = maxR + 32;
+    const sx = cx + distScore * Math.cos(angles[i]);
+    const sy = cy + distScore * Math.sin(angles[i]);
+    const ts = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    ts.setAttribute('x', sx);
+    ts.setAttribute('y', sy + 3);
+    ts.setAttribute('text-anchor', 'middle');
+    ts.setAttribute('fill', '#f97316');
+    ts.setAttribute('font-size', '11');
+    ts.setAttribute('font-family', 'Orbitron, sans-serif');
+    ts.setAttribute('font-weight', '700');
+    ts.textContent = scores[keys[i]];
+    labelsG.appendChild(ts);
+  });
+}
+
+function animatePolygon(poly, targetPoints, cx, cy, duration = 1400) {
+  let start = null;
+  function frame(ts) {
+    if (!start) start = ts;
+    const prog = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - prog, 3);
+    const current = targetPoints.map(tp => ({
+      x: cx + (tp.x - cx) * ease,
+      y: cy + (tp.y - cy) * ease
+    }));
+    poly.setAttribute('points', current.map(p => `${p.x},${p.y}`).join(' '));
+    if (prog < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+// ============================================
+// COUNT UP
+// ============================================
+function countUpPercent(el, target, duration = 1800) {
+  let start = null;
+  const color = target >= 70 ? '#22c55e' : target >= 50 ? '#f59e0b' : target >= 30 ? '#f97316' : '#ef4444';
+  el.style.color = color;
+  function frame(ts) {
+    if (!start) start = ts;
+    const prog = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - prog, 3);
+    const cur = Math.floor(target * ease);
+    el.textContent = cur + '%';
+    const r = ease;
+    el.style.textShadow = `0 0 ${10 + r * 30}px ${color}80`;
+    if (prog < 1) requestAnimationFrame(frame);
+    else el.textContent = target + '%';
+  }
+  requestAnimationFrame(frame);
+}
+
+// ============================================
+// MAIN CALCULATE
+// ============================================
+function calculate() {
+  const scores = calculateScores();
+  const survivalRate = calculateSurvivalRate(scores);
+  const timeline = predictTimeline(scores);
+  const type = diagnoseType(scores);
+  const action = generateActionPlan(scores);
+
+  // 1. Gauge
+  setTimeout(() => {
+    const circumference = 2 * Math.PI * 80;
+    const offset = circumference * (1 - survivalRate / 100);
+    const fg = $('#gaugeFg');
+    fg.style.strokeDashoffset = offset;
+    const color = survivalRate >= 70 ? '#22c55e' : survivalRate >= 50 ? '#f59e0b' : survivalRate >= 30 ? '#f97316' : '#ef4444';
+    fg.setAttribute('stroke', color);
+    countUpPercent($('#gaugePercent'), survivalRate);
+    $('#finalRate').textContent = survivalRate + '%';
+    $('#finalRate').style.color = color;
+  }, 100);
+
+  // Description
+  let desc = '';
+  if (survivalRate >= 70) desc = `10人中${Math.round(survivalRate/10)}人が生き残る安全圏`;
+  else if (survivalRate >= 50) desc = `10人中${Math.round(survivalRate/10)}人。まだ改善の余地`;
+  else if (survivalRate >= 30) desc = `10人中${Math.round(survivalRate/10)}人しか生き残れない水準`;
+  else desc = `10人中${Math.round(survivalRate/10)}人。緊急対応が必要`;
+  $('#scoreDesc').textContent = desc;
+
+  // Timeline
+  const tEl = $('#scoreTimeline');
+  tEl.textContent = `⏰ ${timeline.label}`;
+  if (timeline.risk === 'safe') tEl.classList.add('safe');
+  else tEl.classList.remove('safe');
+
+  // 2. Radar
+  drawRadar(scores);
+
+  // 3. Score bars
+  ['A','B','C','D','E'].forEach(k => {
+    const score = scores[k];
+    const diff = score - SURVIVOR_AVG[k];
+    $('#score' + k).textContent = score;
+    $('#bar' + k).style.width = score + '%';
+    const colorClass = score >= 70 ? 'green' : score >= 50 ? 'amber' : score >= 30 ? 'orange' : 'red';
+    $('#bar' + k).classList.add(colorClass);
+    // Badge
+    const badge = $('#badge' + k);
+    if (score >= 65) {
+      badge.textContent = '✓ 良好';
+      badge.className = 'badge good';
+    } else if (score >= 40) {
+      badge.textContent = '⚠ 注意';
+      badge.className = 'badge warn';
+    } else {
+      badge.textContent = '🚨 改善';
+      badge.className = 'badge bad';
+    }
+    // Diff
+    const diffEl = $('#diff' + k);
+    if (diff >= 0) {
+      diffEl.textContent = `生存者平均より +${diff}点`;
+      diffEl.className = 'bar-diff plus';
+    } else {
+      diffEl.textContent = `生存者平均より ${diff}点`;
+      diffEl.className = 'bar-diff minus';
+    }
+  });
+
+  // 4. Timeline crisis label
+  $('#msCrisisLabel').textContent = `${timeline.months}ヶ月後`;
+  if (timeline.risk === 'critical') {
+    $('#ms3Text').textContent = '資金が枯渇し始める';
+    $('#ms6Text').textContent = '営業活動の限界';
+  } else if (timeline.risk === 'danger') {
+    $('#ms3Text').textContent = '資金圧迫の兆候';
+    $('#ms6Text').textContent = '新規案件の枯渇可能性';
+  } else if (timeline.risk === 'caution') {
+    $('#ms3Text').textContent = '兆候は出始める';
+    $('#ms6Text').textContent = '余裕があるうちに対策可能';
+  } else {
+    $('#ms3Text').textContent = '現状維持で問題なし';
+    $('#ms6Text').textContent = '攻めの戦略を考えるフェーズ';
+  }
+  if (timeline.risk === 'safe') {
+    $('#timelineFooter').innerHTML = '🎉 現状を維持しつつ、次のステップへ';
+  }
+
+  // 5. Action plan
+  $('#actionAxisTitle').textContent = '🚨 ' + action.plan.name + 'スコアを最優先で改善';
+  const phasesEl = $('#actionPhases');
+  phasesEl.innerHTML = `
+    <div class="action-phase">
+      <div class="phase-label">WEEK 1（今週やること）</div>
+      ${action.plan.week1.map(t => `<div class="todo-item"><div class="todo-check" data-todo></div><div>${t}</div></div>`).join('')}
+    </div>
+    <div class="action-divider"></div>
+    <div class="action-phase">
+      <div class="phase-label">WEEK 2〜3</div>
+      ${action.plan.week23.map(t => `<div class="todo-item"><div class="todo-check" data-todo></div><div>${t}</div></div>`).join('')}
+    </div>
+    <div class="action-divider"></div>
+    <div class="action-phase">
+      <div class="phase-label">MONTH 2〜3</div>
+      ${action.plan.month23.map(t => `<div class="todo-item"><div class="todo-check" data-todo></div><div>${t}</div></div>`).join('')}
+    </div>
+  `;
+  // Todo check toggle
+  phasesEl.querySelectorAll('[data-todo]').forEach(el => {
+    el.addEventListener('click', () => el.classList.toggle('checked'));
+  });
+
+  // 6. Type
+  $('#typeEmoji').textContent = type.emoji;
+  $('#typeName').textContent = type.name;
+  $('#typeMessage').textContent = type.message;
+
+  // Save for share
+  state.result = { scores, survivalRate, timeline, type, action };
+}
+
+// ============================================
+// SHARE
+// ============================================
+function makeShareText() {
+  if (!state.result) return '';
+  const r = state.result;
+  const positive = r.survivalRate >= 70;
+  if (positive) {
+    return `フリーランス生存率診断やってみた。
+生存率${r.survivalRate}%。今のところ安全圏！
+
+でも${r.action.plan.name}が弱点らしい。
+今のうちに対策しておく。
+
+#フリーランス #生存率診断 #Takuma
+${location.href}`;
+  } else {
+    return `フリーランス生存率診断やってみた。
+生存率${r.survivalRate}%。正直しんどい数字が出た。
+
+${r.timeline.label}って言われた。
+今すぐ動く。
+
+#フリーランス #生存率診断 #Takuma
+${location.href}`;
+  }
+}
+
+$('#shareX').addEventListener('click', () => {
+  const url = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(makeShareText());
+  window.open(url, '_blank');
+});
+
+$('#shareCopy').addEventListener('click', async () => {
+  const text = makeShareText();
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('結果をコピーしました');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('結果をコピーしました');
+  }
+});
+
+$('#printBtn').addEventListener('click', () => {
+  window.print();
+});
+
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+// ============================================
+// INIT
+// ============================================
+showStep(1);
+</script>
+</body>
+</html>
